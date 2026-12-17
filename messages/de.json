@@ -55,7 +55,8 @@
     "hireMe": "Einstellen",
     "card": "Visitenkarte",
     "recommendations": "Empfehlungen",
-    "achievements": "Erfolge"
+    "achievements": "Erfolge",
+    "ai": "KI"
   },
   "Hero": {
     "role": "Full-Stack-Entwickler · Verteilte Systeme · KI",
@@ -92,6 +93,7 @@
     "fullStackDesc": "Eingebettete Computer Vision, die on-device in C läuft, verteilte Backend-Services für über 200 Mio. Artikel und produktive React/Next.js-Frontends — das setze ich alles selbst um, nicht aufgeteilt zwischen Spezialisten.",
     "aiNativeTitle": "KI-zertifiziert, nicht nur KI-interessiert",
     "aiNativeDesc": "Ich bin Anthropic-zertifiziert für die Claude API/SDK und Claude Code und setze RAG, LangChain und MCP in tatsächlich ausgelieferten Tools ein, nicht nur in Präsentationsfolien.",
+    "aiNativeLink": "Wie ich mit KI arbeite",
     "scaleRangeTitle": "Erfahrung in Startups und Konzernen",
     "scaleRangeDesc": "9 Startup-Produkte in einem Jahr bei WeDo.agency und freiberufliche Projekte für egsha — daneben Infineon (Europas größter Halbleiterhersteller) und OZON in Amazon-Größenordnung. Gleichermaßen produktiv in beiden Welten.",
     "readyNowTitle": "Dreisprachig und umzugsbereit",
@@ -1778,5 +1780,232 @@
     "metaDescription": "Eine Erfolge-Galerie im Steam-Stil zum Erkunden von Vitalii Popovs Portfolio-Website.",
     "progressLabel": "{unlocked}/{total} freigeschaltet",
     "unlockedOn": "Freigeschaltet am {date}"
+  },
+  "AiPage": {
+    "metaTitle": "Wie ich mit KI arbeite — Vitalii Popov",
+    "metaDescription": "Mein KI-Engineering-Workflow: erst reproduzieren, dann fixen; Agenten mit Zugriff auf alle Systeme; parallele Sessions; verzögerte Checks nach dem Deploy; Changelogs, die man wirklich liest.",
+    "hero": {
+      "eyebrow": "KI-Workflow",
+      "line1": "Agenten schreiben.",
+      "line2": "Ich entwickle.",
+      "lede": "Sechs Gewohnheiten, die KI von Autovervollständigung zu einem Team machen, das liefert — und die eigene Arbeit prüft.",
+      "tocLabel": "Praktiken auf dieser Seite"
+    },
+    "ui": {
+      "play": "Abspielen",
+      "pause": "Pause"
+    },
+    "reproduce": {
+      "short": "Reproduzieren",
+      "title": "Erst reproduzieren, dann fixen",
+      "lede": "Kein roter Test, kein Fix. Der Agent beweist den Bug zuerst.",
+      "steps": [
+        {
+          "label": "Ticket",
+          "hint": "Issue, Logs, Request-ID"
+        },
+        {
+          "label": "Reproduzieren",
+          "hint": "Ein fehlschlagender Test"
+        },
+        {
+          "label": "Ursache",
+          "hint": "Bis zur Codezeile verfolgen"
+        },
+        {
+          "label": "Fix",
+          "hint": "Der kleinste Diff"
+        },
+        {
+          "label": "Prüfen",
+          "hint": "Test grün, Suite grün"
+        },
+        {
+          "label": "Ausliefern",
+          "hint": "PR mit Beweis"
+        }
+      ]
+    },
+    "connect": {
+      "short": "Vernetzt",
+      "title": "Mit jedem System verbunden",
+      "lede": "Der Agent sieht, was ich sehe: Tickets, Code, Logs, Metriken, Daten.",
+      "hub": "Agent",
+      "guardrails": [
+        "Datenbank nur lesend",
+        "Kein Schreiben in Prod",
+        "Jede Aktion protokolliert"
+      ],
+      "nodes": {
+        "tracker": {
+          "label": "Task-Tracker",
+          "verb": "Liest die Aufgabe, setzt den Status"
+        },
+        "code": {
+          "label": "Code",
+          "verb": "Branches, Merge Requests, Review"
+        },
+        "ci": {
+          "label": "CI/CD",
+          "verb": "Liest fehlgeschlagene Jobs, startet neu"
+        },
+        "monitoring": {
+          "label": "Monitoring",
+          "verb": "Fehler und Dashboards"
+        },
+        "logs": {
+          "label": "Logs",
+          "verb": "Folgt einer Request-ID durchs System"
+        },
+        "db": {
+          "label": "Datenbank",
+          "verb": "Prüft echte Daten, nur lesend"
+        },
+        "docs": {
+          "label": "Doku",
+          "verb": "Specs und frühere Entscheidungen"
+        },
+        "chat": {
+          "label": "Chat",
+          "verb": "Meldet sich, wenn fertig"
+        },
+        "browser": {
+          "label": "Browser",
+          "verb": "Klickt sich durch die echte UI"
+        }
+      }
+    },
+    "agents": {
+      "short": "Parallele Agenten",
+      "title": "Viele Agenten, viele Sessions",
+      "lede": "Ein Orchestrator, parallele Worker in isolierten Worktrees, ein Review-Gate.",
+      "you": "Ich",
+      "orchestrator": "Orchestrator",
+      "subagents": "Subagenten",
+      "subTasks": [
+        "Aufrufe finden",
+        "Logs lesen",
+        "Doku prüfen"
+      ],
+      "lanes": {
+        "api": "API",
+        "ui": "UI",
+        "tests": "E2E-Tests",
+        "docs": "Doku"
+      },
+      "review": "Review-Gate",
+      "merge": "Merge",
+      "legendSessionTitle": "Session",
+      "legendSession": "eigener Branch, eigener Kontext, läuft stundenlang",
+      "legendSubagentTitle": "Subagent",
+      "legendSubagent": "kurzes Nachlesen, liefert eine Zusammenfassung"
+    },
+    "deferred": {
+      "short": "Verzögerte Checks",
+      "title": "Checks, die später wiederkommen",
+      "lede": "Der Deploy ist nicht die Ziellinie. Geplante Agenten kommen zurück und prüfen.",
+      "healthy": "Gesundes Release",
+      "regression": "Regression",
+      "deploy": "Deploy",
+      "checks": [
+        "Fehlerrate stabil",
+        "p95-Latenz",
+        "Business-Metrik vs. Baseline",
+        "Flag entfernen, Ticket schließen"
+      ],
+      "afterRollback": "nach Rollback",
+      "rollback": "Rollback-PR eröffnet",
+      "followUp": "Ticket mit Logs und Graphen angelegt",
+      "allGreen": "Alle Checks grün. Ticket automatisch geschlossen."
+    },
+    "changelog": {
+      "short": "Changelog",
+      "title": "Ein Changelog, den man liest",
+      "lede": "Commits sind für Maschinen. Der Changelog sagt, was sich für Nutzer geändert hat.",
+      "raw": "git log",
+      "distilled": "Changelog",
+      "distill": "Destillieren",
+      "reset": "Zurück zum Rohzustand",
+      "empty": "Neun Commits. Welche davon zählen für Nutzer?",
+      "tags": {
+        "added": "Neu",
+        "fixed": "Behoben",
+        "improved": "Verbessert"
+      },
+      "entries": [
+        {
+          "text": "Bestellungen als CSV exportieren.",
+          "ref": "ORD-88"
+        },
+        {
+          "text": "Preise mit Dezimalkomma (3,50) scheitern nicht mehr beim Checkout.",
+          "ref": "PAY-412"
+        },
+        {
+          "text": "Suchfilter reagieren bei großen Katalogen schneller.",
+          "ref": "SRCH-77"
+        }
+      ],
+      "folded": "{count} interne Commits zusammengefasst"
+    },
+    "swarm": {
+      "short": "Alles zugleich",
+      "title": "Alles zugleich",
+      "lede": "Jeder Cursor ist ein Agent mit einer kurzen Aufgabe. Klick auf eine Zone zum Zoomen.",
+      "hint": "Zone anklicken zum Zoomen · Esc zum Herauszoomen",
+      "zoomOut": "Herauszoomen",
+      "next": "Nächstes Projekt",
+      "phase": {
+        "build": "Bauen",
+        "debug": "Debuggen",
+        "ship": "Ausliefern"
+      },
+      "zones": {
+        "frontend": "Frontend",
+        "services": "Services",
+        "messaging": "Messaging",
+        "data": "Daten",
+        "edge": "Edge"
+      },
+      "projects": {
+        "marketplace": {
+          "name": "Marktplatz",
+          "tagline": "Suche und Bestellungen für einen großen Katalog"
+        },
+        "parking": {
+          "name": "Smart Parking",
+          "tagline": "Von Sensoren zu freien Plätzen, live"
+        },
+        "edtech": {
+          "name": "Online-Schule",
+          "tagline": "Lektionen, Hausaufgaben, KI-Tutor"
+        },
+        "adtech": {
+          "name": "Ad Exchange",
+          "tagline": "Echtzeit-Bidding unter 50 ms"
+        }
+      },
+      "tasks": {
+        "ui": "UI",
+        "api": "API",
+        "queue": "Queues",
+        "schema": "Schema",
+        "infra": "Infra",
+        "tests": "Tests",
+        "review": "Review",
+        "debug": "Debug",
+        "fix": "Fix",
+        "deploy": "Deploy",
+        "profile": "Profiling",
+        "docs": "Doku",
+        "monitor": "Monitoring"
+      }
+    },
+    "cta": {
+      "title": "So etwas für Ihr Team?",
+      "body": "Ich richte diesen Workflow ein und liefere damit. Sprechen wir über Ihre Codebasis.",
+      "hire": "Kontakt aufnehmen",
+      "example": "An einem echten Projekt ansehen"
+    }
   }
 }

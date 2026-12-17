@@ -9,6 +9,7 @@ const STATIC_ROUTE_PRIORITIES: Record<string, number> = {
   "/projects": 0.9,
   "/about": 0.8,
   "/skills": 0.8,
+  "/ai": 0.8,
   "/hire-me": 0.8,
   "/education": 0.6,
   "/recommendations": 0.6,

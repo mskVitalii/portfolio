@@ -10,6 +10,7 @@ import {
   Mail,
   CreditCard,
   Trophy,
+  Bot,
   type LucideIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -17,11 +18,12 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { getRecommendedHref } from "@/lib/funnel";
 import { cn } from "@/lib/utils";
 
-const PAGES: { key: string; href: "/" | "/about" | "/projects" | "/skills" | "/education" | "/recommendations" | "/hire-me" | "/card" | "/achievements"; icon: LucideIcon }[] = [
+const PAGES: { key: string; href: "/" | "/about" | "/projects" | "/skills" | "/ai" | "/education" | "/recommendations" | "/hire-me" | "/card" | "/achievements"; icon: LucideIcon }[] = [
   { key: "home", href: "/", icon: Home },
   { key: "about", href: "/about", icon: UserRound },
   { key: "projects", href: "/projects", icon: FolderKanban },
   { key: "skills", href: "/skills", icon: Sparkles },
+  { key: "ai", href: "/ai", icon: Bot },
   { key: "education", href: "/education", icon: GraduationCap },
   { key: "recommendations", href: "/recommendations", icon: Quote },
   { key: "hireMe", href: "/hire-me", icon: Mail },

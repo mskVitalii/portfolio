@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { key: "about", href: "/about" as const },
   { key: "projects", href: "/projects" as const },
   { key: "skills", href: "/skills" as const },
+  { key: "ai", href: "/ai" as const },
   { key: "education", href: "/education" as const },
   { key: "recommendations", href: "/recommendations" as const },
   { key: "hireMe", href: "/hire-me" as const },

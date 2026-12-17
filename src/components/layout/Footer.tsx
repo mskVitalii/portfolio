@@ -16,6 +16,7 @@ export function Footer() {
     { href: "/about", label: tNav("about") },
     { href: "/projects", label: tNav("projects") },
     { href: "/skills", label: tNav("skills") },
+    { href: "/ai", label: tNav("ai") },
     { href: "/card", label: tNav("card") },
     { href: "/recommendations", label: tNav("recommendations") },
     { href: "/hire-me", label: tNav("hireMe") },

@@ -226,3 +226,139 @@ code[data-theme*=" "] span {
   color: var(--shiki-dark);
   background-color: var(--shiki-dark-bg);
 }
+/* ───────────── /ai page: atmospheric minimalism + liquid glass ───────────── */
+
+/* Aurora field behind the whole page. Blobs drift slowly; grain sits on top so
+   the gradients don't look sterile. Light mode gets a pale pearlescent version. */
+.ai-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ai-aurora__blob {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+  will-change: transform;
+  animation: ai-drift 28s ease-in-out infinite alternate;
+}
+.dark .ai-aurora__blob { opacity: 0.5; }
+.ai-aurora__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.dark .ai-aurora__grain { opacity: 0.09; mix-blend-mode: overlay; }
+.ai-aurora__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 30%, transparent 55%, var(--background) 100%);
+  opacity: 0.5;
+}
+@keyframes ai-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vw, -4vh, 0) scale(1.12); }
+  100% { transform: translate3d(-5vw, 5vh, 0) scale(0.94); }
+}
+
+/* Tone the site-wide neon glow down to a whisper on this page: tinted states
+   (bg-primary/10 etc.) are everywhere in the diagrams. Real CTAs keep it. */
+.dark .ai-page [class*="bg-primary"]:not(.ai-cta):not(.glow-sm),
+.dark .ai-page [class*="bg-primary"]:not(.ai-cta):not(.glow-sm):hover {
+  box-shadow: 0 0 0.6em 1px oklch(from var(--primary) l c h / 18%);
+}
+
+/* Liquid glass panel: frosted fill, hairline border, inner specular highlight. */
+.ai-glass {
+  position: relative;
+  background: oklch(1 0 0 / 55%);
+  border: 1px solid oklch(1 0 0 / 70%);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 80%),
+    0 10px 40px -12px oklch(0.3 0.02 250 / 18%);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+}
+.dark .ai-glass {
+  background: oklch(1 0 0 / 4%);
+  border-color: oklch(1 0 0 / 10%);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 12%),
+    0 20px 60px -20px oklch(0 0 0 / 60%);
+}
+.ai-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, oklch(1 0 0 / 35%), transparent 38%);
+  opacity: 0.6;
+}
+.dark .ai-glass::before { background: linear-gradient(135deg, oklch(1 0 0 / 9%), transparent 40%); }
+
+/* Kinetic type: a weight wave runs across the letters (Inter is variable). */
+.ai-kinetic-char {
+  display: inline-block;
+  animation: ai-weight 3.6s ease-in-out infinite;
+}
+@keyframes ai-weight {
+  0%, 100% { font-weight: 300; }
+  50% { font-weight: 850; }
+}
+
+/* Liquid-chrome / iridescent text fill. */
+.ai-chrome {
+  background-image: linear-gradient(
+    100deg,
+    var(--foreground) 0%,
+    oklch(0.72 0.14 200) 22%,
+    oklch(0.7 0.18 300) 40%,
+    var(--foreground) 55%,
+    oklch(0.78 0.15 150) 75%,
+    var(--foreground) 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ai-sheen 9s linear infinite;
+}
+@keyframes ai-sheen {
+  to { background-position: -250% 0; }
+}
+
+/* Floating agent cursors in the swarm finale. */
+.ai-float {
+  animation: ai-float 3.2s ease-in-out infinite;
+}
+@keyframes ai-float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(3px, -6px); }
+}
+
+/* Marching dashes for live connections. */
+.ai-dash {
+  stroke-dasharray: 4 8;
+  animation: ai-dash 1.2s linear infinite;
+}
+@keyframes ai-dash {
+  to { stroke-dashoffset: -24; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-aurora__blob,
+  .ai-kinetic-char,
+  .ai-chrome,
+  .ai-float,
+  .ai-dash {
+    animation: none;
+  }
+}

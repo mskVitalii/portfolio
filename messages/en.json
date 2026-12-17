@@ -57,7 +57,8 @@
     "hireMe": "Hire me",
     "card": "Card",
     "recommendations": "Recommendations",
-    "achievements": "Achievements"
+    "achievements": "Achievements",
+    "ai": "AI"
   },
   "Hero": {
     "role": "Full-Stack Engineer · Distributed Systems · AI",
@@ -94,6 +95,7 @@
     "fullStackDesc": "I build embedded computer vision that runs on-device in C, distributed backend services handling 200M+ items, and production React/Next.js frontends — all of it myself, not handed off between specialists.",
     "aiNativeTitle": "AI-certified, not AI-curious",
     "aiNativeDesc": "I'm Anthropic-certified on the Claude API/SDK and Claude Code, and I've applied RAG, LangChain, and MCP to tools I actually shipped — not slide decks.",
+    "aiNativeLink": "How I work with AI",
     "scaleRangeTitle": "Startup and enterprise experience",
     "scaleRangeDesc": "9 startup products in a year at WeDo.agency and freelance work for egsha — alongside Infineon (Europe's largest semiconductor manufacturer) and Amazon-scale OZON. Equally comfortable in both worlds.",
     "readyNowTitle": "Trilingual and ready to relocate",
@@ -1780,5 +1782,232 @@
     "metaDescription": "A Steam-style achievement gallery for exploring Vitalii Popov's portfolio site.",
     "progressLabel": "{unlocked}/{total} unlocked",
     "unlockedOn": "Unlocked {date}"
+  },
+  "AiPage": {
+    "metaTitle": "How I work with AI — Vitalii Popov",
+    "metaDescription": "My AI engineering workflow: reproduce before fixing, agents wired into every system, parallel sessions, deferred checks after deploy, and changelogs people actually read.",
+    "hero": {
+      "eyebrow": "AI workflow",
+      "line1": "Agents write.",
+      "line2": "I engineer.",
+      "lede": "Six habits that turn AI from autocomplete into a team that ships — and checks its own work.",
+      "tocLabel": "Practices on this page"
+    },
+    "ui": {
+      "play": "Play",
+      "pause": "Pause"
+    },
+    "reproduce": {
+      "short": "Reproduce",
+      "title": "Reproduce before you fix",
+      "lede": "No red test, no fix. The agent proves the bug first.",
+      "steps": [
+        {
+          "label": "Ticket",
+          "hint": "Issue, logs, request ID"
+        },
+        {
+          "label": "Reproduce",
+          "hint": "A failing test or script"
+        },
+        {
+          "label": "Root cause",
+          "hint": "Trace it to the line"
+        },
+        {
+          "label": "Fix",
+          "hint": "The smallest diff"
+        },
+        {
+          "label": "Verify",
+          "hint": "Test green, suite green"
+        },
+        {
+          "label": "Ship",
+          "hint": "PR with the proof attached"
+        }
+      ]
+    },
+    "connect": {
+      "short": "Connected",
+      "title": "Wired into every system",
+      "lede": "The agent sees what I see: tickets, code, logs, metrics, data.",
+      "hub": "Agent",
+      "guardrails": [
+        "Read-only database",
+        "No writes to prod",
+        "Every action logged"
+      ],
+      "nodes": {
+        "tracker": {
+          "label": "Task tracker",
+          "verb": "Reads the task, updates status"
+        },
+        "code": {
+          "label": "Code",
+          "verb": "Branches, merge requests, review"
+        },
+        "ci": {
+          "label": "CI/CD",
+          "verb": "Reads failed jobs, reruns"
+        },
+        "monitoring": {
+          "label": "Monitoring",
+          "verb": "Errors and dashboards"
+        },
+        "logs": {
+          "label": "Logs",
+          "verb": "Follows a request ID end to end"
+        },
+        "db": {
+          "label": "Database",
+          "verb": "Checks real data, read-only"
+        },
+        "docs": {
+          "label": "Docs",
+          "verb": "Specs and past decisions"
+        },
+        "chat": {
+          "label": "Chat",
+          "verb": "Reports back when done"
+        },
+        "browser": {
+          "label": "Browser",
+          "verb": "Clicks through the real UI"
+        }
+      }
+    },
+    "agents": {
+      "short": "Parallel agents",
+      "title": "Many agents, many sessions",
+      "lede": "One orchestrator, parallel workers in isolated worktrees, one review gate.",
+      "you": "Me",
+      "orchestrator": "Orchestrator",
+      "subagents": "subagents",
+      "subTasks": [
+        "find usages",
+        "read logs",
+        "check docs"
+      ],
+      "lanes": {
+        "api": "API",
+        "ui": "UI",
+        "tests": "E2E tests",
+        "docs": "Docs"
+      },
+      "review": "Review gate",
+      "merge": "Merge",
+      "legendSessionTitle": "Session",
+      "legendSession": "own branch, own context, runs for hours",
+      "legendSubagentTitle": "Subagent",
+      "legendSubagent": "a quick read that returns a summary"
+    },
+    "deferred": {
+      "short": "Deferred checks",
+      "title": "Checks that come back later",
+      "lede": "A deploy isn't the finish line. Scheduled agents return and verify.",
+      "healthy": "Healthy release",
+      "regression": "Regression",
+      "deploy": "Deploy",
+      "checks": [
+        "Error rate flat",
+        "p95 latency",
+        "Business metric vs. baseline",
+        "Remove flag, close ticket"
+      ],
+      "afterRollback": "after rollback",
+      "rollback": "Rollback PR opened",
+      "followUp": "ticket filed with logs and graphs",
+      "allGreen": "All checks green. Ticket closed automatically."
+    },
+    "changelog": {
+      "short": "Changelog",
+      "title": "A changelog people read",
+      "lede": "Commits are for machines. The changelog says what changed for users.",
+      "raw": "git log",
+      "distilled": "Changelog",
+      "distill": "Distill",
+      "reset": "Back to raw",
+      "empty": "Nine commits. Which of them matter to a user?",
+      "tags": {
+        "added": "Added",
+        "fixed": "Fixed",
+        "improved": "Improved"
+      },
+      "entries": [
+        {
+          "text": "Export your orders to CSV.",
+          "ref": "ORD-88"
+        },
+        {
+          "text": "Prices with a decimal comma (3,50) no longer fail at checkout.",
+          "ref": "PAY-412"
+        },
+        {
+          "text": "Search filters respond faster on large catalogs.",
+          "ref": "SRCH-77"
+        }
+      ],
+      "folded": "{count} internal commits folded"
+    },
+    "swarm": {
+      "short": "All at once",
+      "title": "All of it, at once",
+      "lede": "Each cursor is an agent with one short job. Click a zone to zoom in.",
+      "hint": "Click a zone to zoom · Esc to zoom out",
+      "zoomOut": "Zoom out",
+      "next": "Next project",
+      "phase": {
+        "build": "Build",
+        "debug": "Debug",
+        "ship": "Ship"
+      },
+      "zones": {
+        "frontend": "Frontend",
+        "services": "Services",
+        "messaging": "Messaging",
+        "data": "Data",
+        "edge": "Edge"
+      },
+      "projects": {
+        "marketplace": {
+          "name": "Marketplace",
+          "tagline": "Search and orders for a large catalog"
+        },
+        "parking": {
+          "name": "Smart parking",
+          "tagline": "Sensors to free spots, live"
+        },
+        "edtech": {
+          "name": "Online school",
+          "tagline": "Lessons, homework, AI tutor"
+        },
+        "adtech": {
+          "name": "Ad exchange",
+          "tagline": "Real-time bidding under 50 ms"
+        }
+      },
+      "tasks": {
+        "ui": "UI",
+        "api": "API",
+        "queue": "queues",
+        "schema": "schema",
+        "infra": "infra",
+        "tests": "tests",
+        "review": "review",
+        "debug": "debug",
+        "fix": "fix",
+        "deploy": "deploy",
+        "profile": "profiling",
+        "docs": "docs",
+        "monitor": "monitoring"
+      }
+    },
+    "cta": {
+      "title": "Want this on your team?",
+      "body": "I set up this workflow and ship with it. Let's talk about your codebase.",
+      "hire": "Hire me",
+      "example": "See it on a real project"
+    }
   }
 }
