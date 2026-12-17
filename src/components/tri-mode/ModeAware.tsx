@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useViewMode, type ViewMode } from "@/store/viewMode";
+import { DEFAULT_VIEW_MODE, useViewMode, type ViewMode } from "@/store/viewMode";
 
 interface ModeAwareProps {
   /** Accepts an array (`modes={["hr", "tech"]}`) from plain TSX, or a
@@ -23,7 +23,10 @@ export function ModeAware({ modes, children }: ModeAwareProps) {
 
   useEffect(() => setMounted(true), []);
 
-  if (!mounted) return null;
-  if (!normalizeModes(modes).includes(mode)) return null;
+  // Before mount (server render + hydration) show the default lens rather than
+  // nothing: returning null here left mode-gated content (the projects' MDX
+  // write-ups) out of the server HTML entirely, so crawlers saw thin pages.
+  const activeMode = mounted ? mode : DEFAULT_VIEW_MODE;
+  if (!normalizeModes(modes).includes(activeMode)) return null;
   return <>{children}</>;
 }

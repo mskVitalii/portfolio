@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useLocale } from "next-intl";
-import { useViewMode } from "@/store/viewMode";
+import { DEFAULT_VIEW_MODE, useViewMode } from "@/store/viewMode";
 import { localize } from "@/lib/localized";
 import { ViewModeSwitcher } from "@/components/tri-mode/ViewModeSwitcher";
 import { StarFormat } from "./StarFormat";
@@ -19,7 +19,9 @@ export function ProjectDescription({ project }: { project: Project }) {
 
   useEffect(() => setMounted(true), []);
 
-  const activeMode = mounted ? mode : "business";
+  // Server HTML gets the default lens, so it matches what a new visitor (or a
+  // crawler) sees after hydration instead of swapping text on load.
+  const activeMode = mounted ? mode : DEFAULT_VIEW_MODE;
 
   if (activeMode === "hr" && project.star) {
     return (

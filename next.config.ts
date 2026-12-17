@@ -5,6 +5,13 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
   pageExtensions: ["js", "jsx", "ts", "tsx"],
+  async redirects() {
+    return [
+      // /contact was renamed to /hire-me (2026-07); keep the old URLs alive for
+      // Google and old links instead of 404-ing.
+      { source: "/:locale(en|de|ru)/contact", destination: "/:locale/hire-me", permanent: true },
+    ];
+  },
   images: {
     // Default is [75]; the Tinder-mode deck (TinderDeck.tsx) requests 90 for sharper photos.
     qualities: [75, 90],
