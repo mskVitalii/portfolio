@@ -92,7 +92,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const allProjects = [...PROJECTS, ...EDUCATION_PROJECTS];
 
-  // Projects whose company has a merged case-study page 307-redirect away from their
+  // Projects whose company has a merged case-study page 308-redirect away from their
   // standalone /projects/[slug] URL — excluded here since sitemaps shouldn't list
   // redirecting URLs; the case-study page below is their real, indexable destination.
   for (const project of allProjects) {
