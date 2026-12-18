@@ -3,7 +3,11 @@
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
-/** Two-line hero title. Words rise out of a mask on load; the first line then
+/** Two-line hero title. The padding sits on the inner span (not the mask) so
+ * both the mask and the chrome fill (background-clip: text paints only the
+ * padding box) reach below the descenders; the mask's negative margin keeps
+ * the line spacing unchanged.
+ * Words rise out of a mask on load; the first line then
  * carries a weight wave across its letters (Inter's variable `wght` axis),
  * the second line gets the liquid-chrome fill. Screen readers get one label. */
 export function KineticHeadline({ line1, line2 }: { line1: string; line2: string }) {
@@ -12,9 +16,9 @@ export function KineticHeadline({ line1, line2 }: { line1: string; line2: string
   function words(text: string, lineIdx: number, kinetic: boolean) {
     let charIdx = 0;
     return text.split(" ").map((word, w) => (
-      <span key={w} className="inline-block overflow-hidden pb-[0.16em] -mb-[0.08em] align-bottom">
+      <span key={w} className="inline-block overflow-hidden -mb-[0.22em] align-bottom">
         <motion.span
-          className={cn("inline-block", !kinetic && "ai-chrome")}
+          className={cn("inline-block pb-[0.22em]", !kinetic && "ai-chrome")}
           initial={reduce ? false : { y: "105%" }}
           animate={{ y: 0 }}
           transition={{ duration: 0.8, delay: 0.1 + lineIdx * 0.25 + w * 0.08, ease: [0.22, 1, 0.36, 1] }}

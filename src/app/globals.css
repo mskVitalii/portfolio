@@ -353,12 +353,85 @@ code[data-theme*=" "] span {
   to { stroke-dashoffset: -24; }
 }
 
+/* ── Home: AI sticker (links to /ai) ─────────────────────────────────── */
+.ai-sticker {
+  rotate: -12deg;
+  animation: ai-sticker-wobble 3.2s ease-in-out infinite;
+  transition: scale 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ai-sticker:hover,
+.ai-sticker:focus-visible {
+  animation-play-state: paused;
+  scale: 1.08;
+}
+.ai-sticker__ring {
+  animation: ai-sticker-spin 18s linear infinite;
+}
+.ai-sticker:hover .ai-sticker__ring {
+  animation-duration: 5s;
+}
+.ai-sticker__blob {
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  animation: ai-sticker-morph 7s ease-in-out infinite;
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 55%),
+    0 14px 40px -12px oklch(0.7 0.24 330 / 55%),
+    0 0 0 2px oklch(1 0 0 / 35%);
+}
+.dark .ai-sticker__blob {
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 55%),
+    0 0 60px -6px oklch(0.75 0.22 320 / 55%),
+    0 0 0 2px oklch(1 0 0 / 20%);
+}
+.ai-sticker__blob::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background: conic-gradient(
+    from 0deg,
+    oklch(0.9 0.21 128),
+    oklch(0.85 0.15 190),
+    oklch(0.74 0.2 290),
+    oklch(0.78 0.23 345),
+    oklch(0.9 0.17 85),
+    oklch(0.9 0.21 128)
+  );
+  animation: ai-sticker-spin 6s linear infinite;
+}
+.ai-sticker__blob::after {
+  /* grain + specular highlight so it reads as a printed, glossy sticker */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 22%, oklch(1 0 0 / 55%), transparent 38%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+@keyframes ai-sticker-wobble {
+  0%, 100% { rotate: -12deg; }
+  50% { rotate: -5deg; }
+}
+@keyframes ai-sticker-spin {
+  to { rotate: 360deg; }
+}
+@keyframes ai-sticker-morph {
+  0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
+  33% { border-radius: 63% 37% 45% 55% / 55% 38% 62% 45%; }
+  66% { border-radius: 38% 62% 52% 48% / 62% 57% 43% 38%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ai-aurora__blob,
   .ai-kinetic-char,
   .ai-chrome,
   .ai-float,
-  .ai-dash {
+  .ai-dash,
+  .ai-sticker,
+  .ai-sticker__ring,
+  .ai-sticker__blob,
+  .ai-sticker__blob::before {
     animation: none;
   }
 }

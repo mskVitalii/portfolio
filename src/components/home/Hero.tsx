@@ -14,6 +14,7 @@ import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
 import { trackContactClick, trackCvDownload } from "@/lib/analytics";
 import { SKILLS } from "@/data/skills";
 import { useHeaderUnlock } from "@/store/headerUnlock";
+import { AiSticker } from "@/components/home/AiSticker";
 
 type IconProps = { className?: string };
 
@@ -68,6 +69,8 @@ export function Hero() {
       <div className="absolute top-4 right-4 sm:top-6 sm:right-6 rounded-lg border bg-background/80 p-1 backdrop-blur-sm">
         <LocaleSwitcher />
       </div>
+
+      <AiSticker />
 
       <motion.div
         initial={{ opacity: 0, y: 24 }}
