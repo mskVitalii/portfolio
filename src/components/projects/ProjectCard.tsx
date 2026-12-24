@@ -6,7 +6,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
-import { useViewMode } from "@/store/viewMode";
+import { DEFAULT_VIEW_MODE, useViewMode } from "@/store/viewMode";
 import { ProjectStatusBadge } from "./ProjectStatusBadge";
 import { localize, formatImpactValue, formatPeriod } from "@/lib/localized";
 import { getProjectHref, type Project } from "@/data/projects";
@@ -32,7 +32,7 @@ export function ProjectCard({
 
   const businessMode = mounted && mode === "business";
   const rawDescription =
-    businessMode && project.cardSummary ? project.cardSummary : mounted ? project.description[mode] : project.description.business;
+    businessMode && project.cardSummary ? project.cardSummary : project.description[mounted ? mode : DEFAULT_VIEW_MODE];
   const description = localize(rawDescription, locale);
   const stackLimit = wide ? 8 : 4;
 

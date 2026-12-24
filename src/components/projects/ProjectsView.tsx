@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, Suspense } from "react";
+import { useState } from "react";
 import { LayoutGrid, AlignLeft } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { ProjectsFilter } from "./ProjectsFilter";
@@ -56,9 +56,9 @@ export function ProjectsView({ projects, allProjects }: Props) {
       </div>
 
       {view === "grid" ? (
-        <Suspense fallback={<div className="text-muted-foreground text-sm py-8 text-center">{t("loading")}</div>}>
-          <ProjectsFilter projects={projects} />
-        </Suspense>
+        // No <Suspense> here: nothing below suspends, and a boundary this large makes
+        // React stream the list outside <main>, leaving "Loading…" in its place until JS runs.
+        <ProjectsFilter projects={projects} />
       ) : (
         <ProjectsTimeline projects={allProjects} />
       )}

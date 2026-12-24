@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useViewMode, type ViewMode } from "@/store/viewMode";
+import { DEFAULT_VIEW_MODE, useViewMode, type ViewMode } from "@/store/viewMode";
 
 const VALID_MODES: ViewMode[] = ["hr", "business", "tech"];
 
@@ -15,6 +15,13 @@ const VALID_MODES: ViewMode[] = ["hr", "business", "tech"];
  *    project page, keyboard shortcut) — and any navigation to a page that
  *    doesn't carry `?mode=` yet — gets written back into the address bar via
  *    a shallow `router.replace`.
+ *
+ * A URL without `?mode=` already means the default lens, so the default is never
+ * added to a clean URL. Adding it made every page rewrite itself to
+ * `/page?mode=hr` when Googlebot rendered it — a duplicate URL that showed up in
+ * Search Console as "Crawled - currently not indexed". Switching back to the
+ * default still overwrites an existing param with `?mode=hr`, so the link stays
+ * explicit for someone whose own saved lens is a different one.
  *
  * This has to be a single effect, not two. Two independent effects (one per
  * direction) race on mount/navigation: correcting the store from the URL via
@@ -41,7 +48,7 @@ export function ModeParamSync() {
       return;
     }
 
-    if (raw !== mode) {
+    if ((raw ?? DEFAULT_VIEW_MODE) !== mode) {
       lastSyncedFromUrl.current = mode;
       const params = new URLSearchParams(searchParams);
       params.set("mode", mode);
