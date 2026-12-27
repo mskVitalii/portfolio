@@ -1784,12 +1784,12 @@
   },
   "AiPage": {
     "metaTitle": "Wie ich mit KI arbeite — Vitalii Popov",
-    "metaDescription": "Mein KI-Engineering-Workflow: erst reproduzieren, dann fixen; Agenten mit Zugriff auf alle Systeme; parallele Sessions; verzögerte Checks nach dem Deploy; Changelogs, die man wirklich liest.",
+    "metaDescription": "RAG und KI-Agenten, die ich gebaut habe, und mein KI-Workflow: erst reproduzieren, parallele Agenten, Checks nach dem Deploy.",
     "hero": {
       "eyebrow": "KI-Workflow",
       "line1": "Agenten schreiben.",
       "line2": "Ich entwickle.",
-      "lede": "Sechs Gewohnheiten, die KI von Autovervollständigung zu einem Team machen, das liefert — und die eigene Arbeit prüft.",
+      "lede": "Sechs Gewohnheiten, die KI von Autovervollständigung zu einem Team machen, das liefert — und die eigene Arbeit prüft. Dazu RAG und Agenten, die ich gebaut habe.",
       "tocLabel": "Praktiken auf dieser Seite"
     },
     "ui": {
@@ -2001,6 +2001,74 @@
         "docs": "Doku",
         "monitor": "Monitoring"
       }
+    },
+    "built": {
+      "short": "RAG & Agenten",
+      "title": "RAG und Agenten, die ich gebaut habe",
+      "lede": "KI steckt auch im Produkt: eine Suche, die aus Daten antwortet, und ein Agent, der Support übernimmt.",
+      "rag": {
+        "tag": "RAG",
+        "title": "Fragen an offene Verwaltungsdaten",
+        "body": "Meine Masterarbeit. Man fragt in natürlicher Sprache, das System findet die passenden Datensätze und antwortet daraus.",
+        "steps": [
+          {
+            "label": "Frage zerlegen",
+            "hint": "Ein LLM macht daraus 2–4 Forschungsfragen"
+          },
+          {
+            "label": "Embeddings",
+            "hint": "Vier Embedding-Modelle im Benchmark verglichen"
+          },
+          {
+            "label": "Hybride Suche",
+            "hint": "Dense- und Sparse-Vektoren in Qdrant, per RRF kombiniert"
+          },
+          {
+            "label": "Reranking",
+            "hint": "Ein Cross-Encoder sortiert die besten Treffer nach oben"
+          },
+          {
+            "label": "Antwort",
+            "hint": "Das LLM antwortet nur aus den gefundenen Datensätzen"
+          }
+        ],
+        "link": "Zum RAG-Projekt"
+      },
+      "agent": {
+        "tag": "KI-Agent",
+        "title": "Support-Agent für 5 Shopify-Shops",
+        "body": "Bearbeitet 660 Tickets im Monat. Ist er sicher, antwortet er selbst, sonst holt er einen Menschen dazu.",
+        "steps": [
+          {
+            "label": "Ticket lesen",
+            "hint": "Spam wird zuerst aussortiert"
+          },
+          {
+            "label": "Kontext holen",
+            "hint": "Bestell- und Produktdaten aus Shopify"
+          },
+          {
+            "label": "Antwort entwerfen",
+            "hint": "Füllt eine Vorlage mit den Bestelldaten"
+          },
+          {
+            "label": "Guardrails prüfen",
+            "hint": "Keine Versprechen, die der Shop nicht halten kann"
+          }
+        ],
+        "confident": "Sicher: verschickt die Antwort selbst",
+        "unsure": "Unsicher: fragt einen Menschen per Telegram",
+        "link": "Zum Agenten-Projekt"
+      },
+      "moreTitle": "Weitere Projekte mit KI",
+      "projects": {
+        "dubbing": "Übersetzt und synchronisiert Videos in 60 Sprachen.",
+        "music": "Ein ChatGPT-Plugin, das in unter einer Minute einen Musiktrack generiert.",
+        "parking": "Computer Vision direkt auf dem Gerät, auf Infineons eigenen Chips.",
+        "maintenance": "Fehlererkennung auf dem Gerät mit Retraining-Schleife. 1. Platz beim Hackathon.",
+        "school": "Maschinelle Übersetzung und Sprachausgabe im Unterricht, dazu Aufzeichnungen, mit denen ein KI-Agent Bugs reproduzieren kann."
+      },
+      "allProjects": "Alle Projekte"
     },
     "cta": {
       "title": "So etwas für Ihr Team?",

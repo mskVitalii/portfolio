@@ -14,6 +14,7 @@ import { ParallelAgents } from "@/components/ai/ParallelAgents";
 import { DeferredChecks } from "@/components/ai/DeferredChecks";
 import { ChangelogDistill } from "@/components/ai/ChangelogDistill";
 import { AgentSwarm } from "@/components/ai/AgentSwarm";
+import { BuiltWithAi } from "@/components/ai/BuiltWithAi";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -34,7 +35,7 @@ export async function generateMetadata({
   });
 }
 
-const SECTIONS = ["reproduce", "connect", "agents", "deferred", "changelog", "swarm"] as const;
+const SECTIONS = ["reproduce", "connect", "agents", "deferred", "changelog", "swarm", "built"] as const;
 
 export default async function AiPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -55,6 +56,7 @@ export default async function AiPage({ params }: { params: Promise<{ locale: str
     deferred: <DeferredChecks />,
     changelog: <ChangelogDistill />,
     swarm: <AgentSwarm />,
+    built: <BuiltWithAi />,
   };
 
   return (

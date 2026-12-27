@@ -1786,12 +1786,12 @@
   },
   "AiPage": {
     "metaTitle": "How I work with AI — Vitalii Popov",
-    "metaDescription": "My AI engineering workflow: reproduce before fixing, agents wired into every system, parallel sessions, deferred checks after deploy, and changelogs people actually read.",
+    "metaDescription": "RAG and AI agents I've built, and how I engineer with AI: reproduce before fixing, parallel agents, checks after deploy.",
     "hero": {
       "eyebrow": "AI workflow",
       "line1": "Agents write.",
       "line2": "I engineer.",
-      "lede": "Six habits that turn AI from autocomplete into a team that ships — and checks its own work.",
+      "lede": "Six habits that turn AI from autocomplete into a team that ships — and checks its own work. Plus the RAG and agents I've built.",
       "tocLabel": "Practices on this page"
     },
     "ui": {
@@ -2003,6 +2003,74 @@
         "docs": "docs",
         "monitor": "monitoring"
       }
+    },
+    "built": {
+      "short": "RAG & agents",
+      "title": "RAG and agents I've built",
+      "lede": "AI inside the product, too: search that answers from data, and an agent that handles support.",
+      "rag": {
+        "tag": "RAG",
+        "title": "Ask government open data a question",
+        "body": "My Master's thesis. You ask in plain language, and the system finds the right datasets and answers from them.",
+        "steps": [
+          {
+            "label": "Split the question",
+            "hint": "An LLM turns it into 2–4 research questions"
+          },
+          {
+            "label": "Embed",
+            "hint": "Four embedding models, benchmarked against each other"
+          },
+          {
+            "label": "Hybrid search",
+            "hint": "Dense + sparse vectors in Qdrant, merged with RRF"
+          },
+          {
+            "label": "Rerank",
+            "hint": "A cross-encoder puts the best matches first"
+          },
+          {
+            "label": "Answer",
+            "hint": "The LLM answers only from the datasets it found"
+          }
+        ],
+        "link": "See the RAG project"
+      },
+      "agent": {
+        "tag": "AI agent",
+        "title": "Support agent for 5 Shopify stores",
+        "body": "Handles 660 tickets a month. It replies on its own when it is confident and calls a human when it isn't.",
+        "steps": [
+          {
+            "label": "Read the ticket",
+            "hint": "Spam is filtered out first"
+          },
+          {
+            "label": "Get the context",
+            "hint": "Order and product data from Shopify"
+          },
+          {
+            "label": "Draft a reply",
+            "hint": "Fills a template with the order details"
+          },
+          {
+            "label": "Check guardrails",
+            "hint": "No promises the store can't keep"
+          }
+        ],
+        "confident": "Confident: sends the reply itself",
+        "unsure": "Unsure: asks a human in Telegram",
+        "link": "See the agent project"
+      },
+      "moreTitle": "More projects with AI inside",
+      "projects": {
+        "dubbing": "Translates and dubs videos into 60 languages.",
+        "music": "A ChatGPT plugin that generates a music track in under a minute.",
+        "parking": "Computer vision running on the device, on Infineon's own chips.",
+        "maintenance": "On-device fault detection with a retraining loop. 1st place at the hackathon.",
+        "school": "Machine translation and voice-over in lessons, plus session recordings an AI agent can replay to reproduce a bug."
+      },
+      "allProjects": "All projects"
     },
     "cta": {
       "title": "Want this on your team?",
